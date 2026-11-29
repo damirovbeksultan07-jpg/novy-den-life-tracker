@@ -1,0 +1,12 @@
+{
+  "name": "Новый день — трекер привычек",
+  "short_name": "Новый день",
+  "description": "Личный трекер привычек, задач, целей и финансов",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#304b35",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
