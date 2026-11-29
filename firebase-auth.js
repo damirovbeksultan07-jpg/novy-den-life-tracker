@@ -102,8 +102,9 @@ window.addEventListener("newdayfirebase-ready", event => {
   if (event.detail.configured) document.documentElement.classList.add("auth-configured");
   if (event.detail.enabled) {
     document.getElementById("authGate").hidden = false;
-    document.getElementById("googleAuth").disabled = false;
-    document.getElementById("authSubmit").disabled = false;
+    ["googleAuth", "authSubmit", "authModeToggle", "authReset"].forEach(id => {
+      document.getElementById(id).disabled = false;
+    });
   } else if (event.detail.configured) {
     document.getElementById("authGate").hidden = false;
     showError("Сервис входа не загрузился. Проверь настройки Firebase и интернет.");
