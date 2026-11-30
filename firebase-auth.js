@@ -16,6 +16,7 @@ if (!configured) {
     const app = appSdk.initializeApp(config);
     const auth = authSdk.getAuth(app);
     await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
+    await auth.authStateReady();
     const database = databaseSdk.getDatabase(app);
     const pathFor = uid => databaseSdk.ref(database, `users/${uid}/appState`);
     const api = {
