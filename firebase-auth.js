@@ -102,7 +102,6 @@ if (authForm) {
 window.addEventListener("newdayfirebase-ready", event => {
   if (event.detail.configured) document.documentElement.classList.add("auth-configured");
   if (event.detail.enabled) {
-    document.getElementById("authGate").hidden = false;
     ["googleAuth", "authSubmit", "authModeToggle", "authReset"].forEach(id => {
       document.getElementById(id).disabled = false;
     });
