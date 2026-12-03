@@ -78,30 +78,43 @@
     function freshUserState(){return {habits:starter.map(h=>({...h})),done:{},xp:0,history:{},plans:{},dayTasks:{},comments:{},weeklyNotes:{},dailyNotes:{},taskReminderSent:{},goals:[],profile:{name:""},achievements:[],finance:{transactions:[],currency:"сом"},reminderSent:{},settings:{language:"ru",theme:"light"},created:dayKey(new Date())}}
     function hydrateCloudState(data){const fresh=freshUserState();if(!data||typeof data!=="object")return fresh;const next={...fresh,...data};next.habits=Array.isArray(data.habits)?data.habits:fresh.habits;next.habits.forEach(h=>{if(!h.icon||h.icon==='✨')h.icon=suggestedHabitEmoji(h.name)});next.achievements=Array.isArray(data.achievements)?data.achievements:[];next.goals=Array.isArray(data.goals)?data.goals:[];next.profile={...fresh.profile,...(data.profile||{})};next.settings={...fresh.settings,...(data.settings||{})};next.finance={...fresh.finance,...(data.finance||{})};next.finance.transactions=Array.isArray(next.finance.transactions)?next.finance.transactions:[];next.done=data.done||{};next.history=data.history||{};next.plans=data.plans||{};next.dayTasks=data.dayTasks||{};next.comments=data.comments||{};next.weeklyNotes=data.weeklyNotes||{};next.dailyNotes=data.dailyNotes||{};next.reminderSent=data.reminderSent||{};next.taskReminderSent=data.taskReminderSent||{};Object.values(next.dayTasks).forEach(list=>list.forEach(task=>{if(!task.id)task.id=crypto.randomUUID()}));return next}
     function applyPersonalPlan(){
-      if(state.personalPlanVersion==='90day-blog-discipline-v1')return;
+      if(state.personalPlanVersion==='90day-blog-discipline-v2')return;
       const legacyStarterIds=new Set(['water','move','read','journal']);
       state.habits=(Array.isArray(state.habits)?state.habits:[]).filter(h=>!legacyStarterIds.has(h.id));
       const present=new Set(state.habits.map(h=>h.id));
       starter.forEach(h=>{if(!present.has(h.id))state.habits.push({...h})});
-      const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);const key=dayKey(tomorrow);
-      const tasks=[
+      const todayKey=dayKey(new Date()),tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);const tomorrowKey=dayKey(tomorrow);
+      const todayTasks=[
         'Оформить Instagram-профиль: фото и короткое описание',
-        'Подготовить сценарий первого Reels',
+        'Подготовить сценарий первого Reels'
+      ];
+      const tomorrowTasks=[
         'Снять первое видео о своём 90-дневном пути',
         'Смонтировать и опубликовать первый Reels',
         'Записать исходное экранное время',
         'Вечером подвести итоги и спланировать следующий день'
       ];
       state.dayTasks=state.dayTasks||{};
-      state.dayTasks[key]=state.dayTasks[key]||[];
-      const existing=new Set(state.dayTasks[key].map(t=>String(t.text||'').trim().toLowerCase()));
-      tasks.forEach(text=>{if(!existing.has(text.toLowerCase()))state.dayTasks[key].push({id:crypto.randomUUID(),text,done:false,xp:estimateXP(text),xpAwarded:false})});
+      state.dayTasks[todayKey]=state.dayTasks[todayKey]||[];
+      state.dayTasks[tomorrowKey]=state.dayTasks[tomorrowKey]||[];
+      const moved=new Map();
+      state.dayTasks[tomorrowKey]=state.dayTasks[tomorrowKey].filter(task=>{
+        const match=todayTasks.find(t=>t.toLowerCase()===String(task.text||'').trim().toLowerCase());
+        if(match){if(!moved.has(match))moved.set(match,task);return false}
+        return true;
+      });
+      const addIfMissing=(key,text,existing)=>{
+        if(existing.some(t=>String(t.text||'').trim().toLowerCase()===text.toLowerCase()))return;
+        state.dayTasks[key].push(moved.get(text)||{id:crypto.randomUUID(),text,done:false,xp:estimateXP(text),xpAwarded:false});
+      };
+      todayTasks.forEach(text=>addIfMissing(todayKey,text,state.dayTasks[todayKey]));
+      tomorrowTasks.forEach(text=>addIfMissing(tomorrowKey,text,state.dayTasks[tomorrowKey]));
       state.goals=Array.isArray(state.goals)?state.goals:[];
       if(!state.goals.some(g=>g.title==='90 дней: запустить блог и получить первые 50 000 сом')){
         const start=new Date(),deadline=new Date(start);deadline.setDate(deadline.getDate()+90);
         state.goals.unshift({id:crypto.randomUUID(),horizon:90,title:'90 дней: запустить блог и получить первые 50 000 сом',a:'Начинаю личный Instagram-блог; пока нет стабильного контент-графика и дохода от создания контента.',b:'Опубликовать 45–50 Reels, собрать портфолио и проверить спрос на съёмку/монтаж коротких видео. Финансовый ориентир — первые 50 000 сом.',photo:'',createdAt:start.toISOString(),deadline:deadline.toISOString()});
       }
-      state.personalPlanVersion='90day-blog-discipline-v1';
+      state.personalPlanVersion='90day-blog-discipline-v2';
     }
     function setCloudStatus(message){const el=$("cloudSyncStatus");if(el)el.textContent=message}
     function save(){const serialized=JSON.stringify(state);localStorage.setItem(KEY,serialized);if(cloudUser){localStorage.setItem(`${KEY}.user.${cloudUser.uid}`,serialized);const uid=cloudUser.uid,version=++cloudWriteVersion;clearTimeout(cloudSaveTimer);setCloudStatus("Сохраняю в облако…");cloudSaveTimer=setTimeout(async()=>{if(!cloudUser||cloudUser.uid!==uid)return;try{await window.NewDayFirebase.saveState(uid,state);if(version===cloudWriteVersion)setCloudStatus("Сохранено в аккаунте") }catch{if(version===cloudWriteVersion)setCloudStatus("Нет связи с облаком. Данные пока сохранены на этом устройстве.")}},700)}}
