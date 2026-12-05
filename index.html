@@ -67,6 +67,61 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9efe2 0,transparent 38%),rad
 @media(max-width:600px){.character-hero{grid-template-columns:112px 1fr}.character-avatar-art{transform:translateZ(10px)}.character-shop-icon{height:68px;font-size:40px}.hero:after{right:-20px;opacity:.7}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="anime-3d-world">
+/* Anime-inspired CSS 3D character, vehicles and homes */
+.character-page{max-width:1020px}
+.character-hero{grid-template-columns:210px 1fr;min-height:270px;background:linear-gradient(135deg,#28344e,#435b77 55%,#27364b);overflow:hidden}
+.character-avatar-art{height:218px!important;background:radial-gradient(ellipse at 50% 82%,#c7d9ec55,transparent 48%),linear-gradient(145deg,#a8b9cb33,#26334d66)!important;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.anime-figure{width:148px;height:202px;position:relative;transform:perspective(600px) rotateY(-8deg);filter:drop-shadow(12px 14px 9px #10182766);transform-style:preserve-3d}
+.anime-figure .hair-back{position:absolute;left:39px;top:8px;width:76px;height:91px;background:linear-gradient(90deg,#171b29,#34374a 45%,#111521);border-radius:48% 48% 35% 35%;box-shadow:inset 8px 0 9px #ffffff20;z-index:1}
+.anime-figure .face{position:absolute;left:47px;top:27px;width:61px;height:68px;background:linear-gradient(115deg,#ffe4d9,#dbaea8);border-radius:45% 45% 48% 48%;z-index:3;box-shadow:inset -7px -3px 9px #a76d6d33}
+.anime-figure .fringe{position:absolute;left:43px;top:13px;width:70px;height:46px;background:linear-gradient(120deg,#161a27,#414052 55%,#161a27);clip-path:polygon(0 0,100% 0,92% 70%,76% 48%,65% 100%,50% 55%,35% 100%,24% 54%,9% 79%);z-index:4}
+.anime-figure .eye{position:absolute;top:60px;width:13px;height:7px;background:#39475f;border-radius:50%;z-index:5;box-shadow:0 1px 0 #fff}
+.anime-figure .eye.left{left:58px}.anime-figure .eye.right{left:85px}
+.anime-figure .neck{position:absolute;left:70px;top:86px;width:16px;height:22px;background:#e6bdb1;z-index:2}
+.anime-figure .body{position:absolute;left:39px;top:102px;width:78px;height:70px;background:linear-gradient(100deg,#20283a,#4c5365 48%,#1d2637);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);z-index:3;box-shadow:inset 0 0 0 2px #ffffff22}
+.anime-figure .shirt{position:absolute;left:66px;top:104px;width:26px;height:51px;background:linear-gradient(90deg,#f8f5f1,#d9dce3);clip-path:polygon(0 0,100% 0,75% 100%,25% 100%);z-index:4}
+.anime-figure .tie{position:absolute;left:76px;top:111px;width:8px;height:34px;background:#8c334d;clip-path:polygon(50% 0,100% 18%,70% 100%,30% 100%,0 18%);z-index:5}
+.anime-figure .arm{position:absolute;top:108px;width:15px;height:67px;border-radius:12px;background:linear-gradient(90deg,#171e2d,#596074,#171e2d);z-index:2}
+.anime-figure .arm.left{left:29px;transform:rotate(8deg)}.anime-figure .arm.right{right:25px;transform:rotate(-8deg)}
+.anime-figure .leg{position:absolute;top:164px;width:24px;height:36px;background:linear-gradient(90deg,#161d2b,#485064,#161d2b);z-index:2}
+.anime-figure .leg.left{left:52px;transform:rotate(2deg)}.anime-figure .leg.right{left:85px;transform:rotate(-2deg)}
+.anime-figure .shoe{position:absolute;top:192px;width:31px;height:10px;background:linear-gradient(#f8f8f7,#aeb8c6);border-radius:12px 5px 5px 5px;z-index:3}
+.anime-figure .shoe.left{left:45px}.anime-figure .shoe.right{left:82px}
+.anime-figure.level-up .hair-back,.anime-figure.level-up .fringe{background:linear-gradient(90deg,#39263f,#a16b9e 48%,#30223e)}
+.anime-figure.level-up .tie{background:#c39b56}
+.vehicle-scene,.home-scene{height:132px;position:relative;display:grid;place-items:center;perspective:650px;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse at 50% 82%,#a8b9c955,transparent 55%),linear-gradient(145deg,#e6e9f0,#b9c5d4)}
+.vehicle-scene:after,.home-scene:after{content:"";position:absolute;bottom:15px;left:15%;width:70%;height:15px;border-radius:50%;background:#29364b55;filter:blur(8px)}
+.car-model{position:relative;width:180px;height:88px;transform:rotateX(8deg) rotateY(-17deg);transform-style:preserve-3d;z-index:2}
+.car-body{position:absolute;left:8px;bottom:20px;width:164px;height:39px;border-radius:28px 35px 13px 13px;background:linear-gradient(150deg,#f2a0a7,#b63c59 48%,#651d38);box-shadow:inset 0 5px 6px #ffffff88,inset 0 -7px 9px #3c102c88,0 10px 12px #17253c55;transform:skewX(-8deg)}
+.car-roof{position:absolute;left:51px;top:10px;width:88px;height:42px;border-radius:45px 48px 7px 5px;background:linear-gradient(145deg,#f5c4ce,#a13d5b 65%,#541c34);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);box-shadow:inset 0 3px 6px #fff8}
+.car-window{position:absolute;left:63px;top:17px;width:61px;height:27px;background:linear-gradient(130deg,#bde3ef,#455b79 75%);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);z-index:2}
+.car-wheel{position:absolute;bottom:8px;width:34px;height:34px;border:7px solid #202638;border-radius:50%;background:radial-gradient(circle,#e5e9ee 0 25%,#77879a 27% 48%,#30384b 50%);z-index:3;box-shadow:0 3px 5px #1118}
+.car-wheel.a{left:27px}.car-wheel.b{right:24px}
+.car-light{position:absolute;right:11px;bottom:39px;width:15px;height:7px;border-radius:8px;background:#fff1c4;box-shadow:0 0 10px #fff5b0;z-index:4}
+.car-model.sport .car-body{background:linear-gradient(150deg,#9be3ed,#237caa 50%,#173d6d)}
+.car-model.luxury .car-body{background:linear-gradient(150deg,#e6e5ed,#727d98 50%,#313b55)}
+.house-model{position:relative;width:156px;height:110px;transform:rotateY(-16deg) rotateX(4deg);z-index:2;filter:drop-shadow(8px 9px 5px #26364a44)}
+.house-wall{position:absolute;left:24px;bottom:8px;width:112px;height:68px;background:linear-gradient(90deg,#f3e4d4,#c9b5a9 70%,#9f8c8d);box-shadow:inset -9px 0 0 #8e8490}
+.house-roof{position:absolute;left:11px;top:6px;width:137px;height:63px;background:linear-gradient(145deg,#9e6380,#593c60 72%);clip-path:polygon(50% 0,100% 55%,91% 68%,50% 26%,9% 68%,0 55%);filter:drop-shadow(0 4px 2px #1b2338)}
+.house-door{position:absolute;left:70px;bottom:8px;width:28px;height:47px;background:linear-gradient(90deg,#795a62,#473849);border-radius:12px 12px 0 0}
+.house-window{position:absolute;left:37px;bottom:42px;width:24px;height:22px;background:linear-gradient(135deg,#c7e7f3,#5c829d);border:4px solid #f9eee3;box-shadow:inset 0 0 0 1px #fff}
+.house-window.two{left:103px}
+.house-scene.flat .house-wall{background:linear-gradient(90deg,#d9e2ee,#9aaec4 75%,#71849b);height:88px;bottom:5px}
+.house-scene.flat .house-roof{display:none}
+.house-scene.villa .house-roof{background:linear-gradient(145deg,#d5b77b,#8e653c)}
+.character-model-owned{width:100%;min-width:125px;max-width:175px}
+.character-owned-item{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:13px;background:#e9edf3;color:#29364b}
+.character-owned-item .vehicle-scene,.character-owned-item .home-scene{height:88px;width:100%;min-width:110px}
+.character-owned-item b{font-size:11px}
+.character-shop-item{overflow:hidden}
+.character-shop-icon{height:auto!important;font-size:initial!important;background:transparent!important;text-shadow:none!important;filter:none!important}
+.character-shop-item>strong,.character-shop-item>p,.character-shop-price,.character-shop-item>button{position:relative;z-index:2}
+.character-shop-item .vehicle-scene,.character-shop-item .home-scene{margin:-4px -4px 5px}
+.character-shop-item{background:linear-gradient(145deg,#fff,#e9edf4)!important}
+@media(max-width:600px){.character-hero{grid-template-columns:110px 1fr;min-height:210px}.character-avatar-art{height:180px!important}.anime-figure{transform:scale(.78) perspective(600px) rotateY(-8deg)}.character-shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
   <section id="authGate" class="auth-gate" hidden><div class="auth-card"><div class="auth-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></span> новый день</div><h1>Твой профиль</h1><p>Войди через Google или создай отдельный аккаунт по почте и паролю. Цели, привычки, достижения, фото и записи будут сохраняться в твоём защищённом облачном профиле.</p><button type="button" class="auth-google" id="googleAuth" disabled>Продолжить с Google</button><div class="auth-divider">или по почте</div><form id="emailAuth" class="auth-fields"><input id="authEmail" type="email" autocomplete="email" placeholder="Электронная почта" required><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Пароль (не менее 6 символов)" required><button type="submit" class="auth-submit" id="authSubmit" disabled>Войти</button></form><div class="auth-links"><button type="button" id="authModeToggle" disabled>Создать аккаунт</button><button type="button" id="authReset" disabled>Забыл(а) пароль</button></div><label class="auth-consent"><input id="cloudConsent" type="checkbox"><span>Разрешаю хранить и синхронизировать мои данные приложения — профиль, цели, привычки, достижения, фотографии, записи и финансы — в Firebase от Google, чтобы они сохранялись после обновления и были доступны на моих устройствах.</span></label><button type="button" class="auth-continue" id="authContinue" hidden>Продолжить</button><div id="authError" class="auth-error" role="alert"></div></div></section>  <div class="app">
@@ -190,11 +245,18 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9efe2 0,transparent 38%),rad
       {id:'home-house',type:'home',icon:'🏠',name:'Загородный дом',description:'Дом с собственным двором',price:1000},
       {id:'home-villa',type:'home',icon:'🏡',name:'Большая вилла',description:'Просторный дом мечты',price:2200}
     ];
+    function characterModel(item){
+      if(item.type==='car'){const variant=item.id==='car-sport'?'sport':item.id==='car-luxury'?'luxury':'city';return '<div class="vehicle-scene"><div class="car-model '+variant+'"><div class="car-roof"></div><div class="car-window"></div><div class="car-body"></div><div class="car-wheel a"></div><div class="car-wheel b"></div><div class="car-light"></div></div></div>'}
+      const variant=item.id==='home-flat'?'flat':item.id==='home-villa'?'villa':'house';return '<div class="home-scene '+variant+'"><div class="house-model"><div class="house-wall"></div><div class="house-roof"></div><div class="house-window"></div><div class="house-window two"></div><div class="house-door"></div></div></div>'
+    }
+    function animeCharacter(level){
+      return '<div class="anime-figure '+(level>=5?'level-up':'')+'"><div class="hair-back"></div><div class="face"></div><div class="eye left"></div><div class="eye right"></div><div class="fringe"></div><div class="neck"></div><div class="body"></div><div class="shirt"></div><div class="tie"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="shoe left"></div><div class="shoe right"></div></div>'
+    }
     function renderCharacter(){
-      const game=state.game,info=levelInfo(state.xp||0),ranks=['Новичок','Исследователь','Создатель','Профессионал','Легенда'],avatars=['🧑‍🌱','🧑‍💻','🧑‍🚀','🦸','👑'];
-      $('characterName').value=game.characterName||'Мой герой';$('characterAvatar').textContent=avatars[Math.min(4,Math.floor((info.level-1)/2))];$('characterRank').textContent=ranks[Math.min(4,Math.floor((info.level-1)/2))];$('characterLevelText').textContent='Уровень '+info.level+' · продолжай выполнять свои цели';$('characterXP').textContent=info.remaining+' / '+info.required+' XP';$('characterNextLevel').textContent='Уровень '+(info.level+1);$('characterXPBar').style.width=(info.remaining/info.required*100)+'%';$('characterCoins').textContent=String(game.coins);
-      const owned=characterItems.filter(item=>game.owned.includes(item.id));$('characterCars').innerHTML=owned.filter(x=>x.type==='car').map(x=>'<span class="character-owned-item">'+x.icon+' '+esc(x.name)+'</span>').join('')||'<span class="subtle">Пока пусто. Купи первую машину.</span>';$('characterHomes').innerHTML=owned.filter(x=>x.type==='home').map(x=>'<span class="character-owned-item">'+x.icon+' '+esc(x.name)+'</span>').join('')||'<span class="subtle">Пока нет недвижимости.</span>';
-      $('characterShop').innerHTML=characterItems.map(item=>{const has=game.owned.includes(item.id),enough=game.coins>=item.price;return '<article class="character-shop-item"><div class="character-shop-icon">'+item.icon+'</div><strong>'+item.name+'</strong><p>'+item.description+'</p><div class="character-shop-price">🪙 '+item.price+' монет</div><button type="button" class="character-buy" data-buy-item="'+item.id+'" '+(has||!enough?'disabled':'')+'>'+(has?'Куплено':enough?'Купить':'Не хватает монет')+'</button></article>'}).join('');
+      const game=state.game,info=levelInfo(state.xp||0),ranks=['Новичок','Исследователь','Создатель','Профессионал','Легенда'];
+      $('characterName').value=game.characterName||'Мой герой';$('characterAvatar').innerHTML=animeCharacter(info.level);$('characterRank').textContent=ranks[Math.min(4,Math.floor((info.level-1)/2))];$('characterLevelText').textContent='Уровень '+info.level+' · продолжай выполнять свои цели';$('characterXP').textContent=info.remaining+' / '+info.required+' XP';$('characterNextLevel').textContent='Уровень '+(info.level+1);$('characterXPBar').style.width=(info.remaining/info.required*100)+'%';$('characterCoins').textContent=String(game.coins);
+      const owned=characterItems.filter(item=>game.owned.includes(item.id));$('characterCars').innerHTML=owned.filter(x=>x.type==='car').map(x=>'<div class="character-owned-item"><div class="character-model-owned">'+characterModel(x)+'</div><b>'+esc(x.name)+'</b></div>').join('')||'<span class="subtle">Пока пусто. Купи первую машину.</span>';$('characterHomes').innerHTML=owned.filter(x=>x.type==='home').map(x=>'<div class="character-owned-item"><div class="character-model-owned">'+characterModel(x)+'</div><b>'+esc(x.name)+'</b></div>').join('')||'<span class="subtle">Пока нет недвижимости.</span>';
+      $('characterShop').innerHTML=characterItems.map(item=>{const has=game.owned.includes(item.id),enough=game.coins>=item.price;return '<article class="character-shop-item"><div class="character-shop-icon">'+characterModel(item)+'</div><strong>'+item.name+'</strong><p>'+item.description+'</p><div class="character-shop-price">🪙 '+item.price+' монет</div><button type="button" class="character-buy" data-buy-item="'+item.id+'" '+(has||!enough?'disabled':'')+'>'+(has?'Куплено':enough?'Купить':'Не хватает монет')+'</button></article>'}).join('');
     }
     $('characterName').addEventListener('change',()=>{state.game.characterName=$('characterName').value.trim().slice(0,24)||'Мой герой';save();renderCharacter()});
     $('characterShop').addEventListener('click',e=>{const button=e.target.closest('[data-buy-item]');if(!button)return;const item=characterItems.find(x=>x.id===button.dataset.buyItem);if(!item||state.game.owned.includes(item.id))return;if(state.game.coins<item.price){toast('Недостаточно игровых монет');return}state.game.coins-=item.price;state.game.owned.push(item.id);save();renderCharacter();toast('Покупка добавлена в коллекцию')});
