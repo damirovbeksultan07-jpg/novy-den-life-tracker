@@ -337,7 +337,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9efe2 0,transparent 38%),rad
       return '<div class="real3d-stage '+(item.type==='car'?'vehicle-scene':'home-scene')+'"><div class="real3d-view" data-3d-model="'+item.type+'" data-3d-variant="'+variant+'" aria-label="'+esc(item.name)+' — интерактивная 3D-модель"></div></div>'
     }
     function animeCharacter(level){
-      return '<model-viewer class="real3d-view character-3d-view character-glb-view" src="https://cdn.mint.gg/owned-artifacts/2f2311a48b874352bdc36039b3977db275ad808f6952cd46198d20a64375c47e" alt="Детализированная девушка в школьной форме" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="700" rotation-per-second="12deg" shadow-intensity="1" exposure="1.15" environment-image="neutral" interaction-prompt="none" camera-orbit="0deg 75deg 3.2m" min-camera-orbit="auto auto 2.2m" max-camera-orbit="auto auto 4.5m" aria-label="Полноценная текстурированная 3D-модель девушки"></model-viewer>'
+      return '<model-viewer class="real3d-view character-3d-view character-glb-view" src="https://cdn.mint.gg/owned-artifacts/0c4305a69b59b2972453b44ffdd52204e95fb3878f3353e13068a0a85ce2e0ae" alt="Детализированная девушка в школьной форме" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="700" rotation-per-second="12deg" shadow-intensity="1" exposure="1.15" environment-image="neutral" interaction-prompt="none" camera-orbit="0deg 75deg 3.2m" min-camera-orbit="auto auto 2.2m" max-camera-orbit="auto auto 4.5m" aria-label="Полноценная текстурированная 3D-модель девушки"></model-viewer>'
     }
     function renderCharacter(){
       const game=state.game,info=levelInfo(state.xp||0),ranks=['Новичок','Исследователь','Создатель','Профессионал','Легенда'];
