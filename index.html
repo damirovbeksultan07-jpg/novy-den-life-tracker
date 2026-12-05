@@ -217,7 +217,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9efe2 0,transparent 38%),rad
     <section id="characterTab" hidden><div class="character-page character-dashboard">
  <div class="character-topline"><div><div class="eyebrow">ТВОЙ ВИРТУАЛЬНЫЙ МИР</div><h1>Мой персонаж</h1><p class="profile-intro">Развивайся, повышай уровень и открывай новые предметы.</p></div><div class="character-top-wallet">🪙 <strong id="characterCoins">0</strong><span>монет</span></div></div>
  <div class="character-dashboard-grid">
-  <section class="character-world"><div class="world-glow"></div><div class="world-caption">ТВОЙ АВАТАР</div><div class="character-avatar-art" id="characterAvatar"><div class="anime-figure"><div class="hair-back"></div><div class="face"></div><div class="eye left"></div><div class="eye right"></div><div class="fringe"></div><div class="neck"></div><div class="body"></div><div class="shirt"></div><div class="tie"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="shoe left"></div><div class="shoe right"></div></div></div><div class="world-hint">Перетаскивай модель, чтобы вращать</div></section>
+  <section class="character-world"><div class="world-glow"></div><div class="world-caption">ТВОЯ ГЕРОИНЯ</div><div class="character-avatar-art" id="characterAvatar"><div class="anime-figure"><div class="hair-back"></div><div class="face"></div><div class="eye left"></div><div class="eye right"></div><div class="fringe"></div><div class="neck"></div><div class="body"></div><div class="shirt"></div><div class="tie"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="shoe left"></div><div class="shoe right"></div></div></div><div class="world-hint">Перетаскивай модель, чтобы вращать</div></section>
   <div class="character-dashboard-right">
    <section class="character-hero"><div class="character-profile-head"><div><div class="eyebrow" style="color:#c7b4ff">ПРОФИЛЬ ИГРОКА</div><input class="character-name" id="characterName" maxlength="24" placeholder="Имя персонажа" aria-label="Имя персонажа"></div><span class="character-online">● В сети</span></div><h2 id="characterRank">Новичок</h2><p id="characterLevelText">Уровень 1 · начинай свой путь</p><div class="character-level"><span id="characterXP">0 / 500 XP</span><strong id="characterNextLevel">Уровень 2</strong></div><div class="character-progress"><span id="characterXPBar" style="width:0%"></span></div></section>
    <div class="character-assets"><section class="character-asset"><h3>🚘 Мой гараж</h3><div class="character-asset-items" id="characterCars"><span class="subtle">Пока пусто. Купи первую машину.</span></div></section><section class="character-asset"><h3>⌂ Моя недвижимость</h3><div class="character-asset-items" id="characterHomes"><span class="subtle">Пока нет недвижимости.</span></div></section></div>
@@ -328,7 +328,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9efe2 0,transparent 38%),rad
       return '<div class="real3d-stage '+(item.type==='car'?'vehicle-scene':'home-scene')+'"><div class="real3d-view" data-3d-model="'+item.type+'" data-3d-variant="'+variant+'" aria-label="'+esc(item.name)+' — интерактивная 3D-модель"></div></div>'
     }
     function animeCharacter(level){
-      return '<div class="real3d-view character-3d-view" data-3d-model="character" data-3d-level="'+level+'" aria-label="Аниме-персонаж в полноценной 3D-сцене"></div>'
+      return '<div class="real3d-view character-3d-view" data-3d-model="character" data-3d-level="'+level+'" aria-label="Аниме-девушка в полноценной 3D-сцене"></div>'
     }
     function renderCharacter(){
       const game=state.game,info=levelInfo(state.xp||0),ranks=['Новичок','Исследователь','Создатель','Профессионал','Легенда'];
@@ -354,21 +354,38 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const material=(color,roughness=.65,metalness=.02)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function addMesh(g,geo,mat,pos,rot){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);if(rot)m.rotation.set(...rot);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
 function makeCharacter(level){
- const g=new THREE.Group(),skin=material('#ffd5bd'),hair=material(level>=5?'#9b69d2':'#20263b'),uniform=material('#263653'),shirt=material('#f4f1e9'),gold=material('#e5bd69',.35,.4),shoe=material('#f5f5f2');
- addMesh(g,new THREE.CapsuleGeometry(.34,.72,6,12),uniform,[0,1.23,0]);
- addMesh(g,new THREE.SphereGeometry(.39,24,18),skin,[0,2.12,0]);
- addMesh(g,new THREE.SphereGeometry(.405,24,16,0,Math.PI*2,0,Math.PI*.57),hair,[0,2.25,-.045]);
- for(let i=0;i<5;i++){const strand=addMesh(g,new THREE.ConeGeometry(.13,.42,8),hair,[-.28+i*.14,2.34,.28]);strand.rotation.z=(i-2)*-.23}
- addMesh(g,new THREE.SphereGeometry(.045,12,10),material('#354b70'),[-.14,2.13,.345]);
- addMesh(g,new THREE.SphereGeometry(.045,12,10),material('#354b70'),[.14,2.13,.345]);
- addMesh(g,new THREE.ConeGeometry(.075,.24,5),gold,[0,1.64,.28],[0,0,Math.PI]);
- for(const side of [-1,1]){
-  const arm=addMesh(g,new THREE.CapsuleGeometry(.105,.55,4,8),uniform,[side*.47,1.28,0]);arm.rotation.z=side*-.22;
-  const hand=addMesh(g,new THREE.SphereGeometry(.11,12,10),skin,[side*.53,.91,.015]);
-  const leg=addMesh(g,new THREE.CapsuleGeometry(.13,.58,4,8),material('#33415d'),[side*.19,.48,0]);leg.rotation.z=side*.04;
-  addMesh(g,new THREE.BoxGeometry(.29,.13,.43),shoe,[side*.2,.12,.08]);
+ const g=new THREE.Group(),skin=material('#f5cdbd'),hair=material(level>=5?'#6f4b8f':'#211b27',.88),jacket=material('#191a22'),shirt=material('#f4f0eb'),skirt=material('#24232c'),sock=material('#eeeaf0'),shoe=material('#17171d',.35,.18),bow=material('#8f263b',.5,.05);
+ addMesh(g,new THREE.CapsuleGeometry(.285,.55,7,14),shirt,[0,1.43,0]);
+ addMesh(g,new THREE.CapsuleGeometry(.31,.57,7,14),jacket,[0,1.43,-.055]).scale.set(.96,1,.78);
+ addMesh(g,new THREE.BoxGeometry(.075,.55,.035),shirt,[0,1.43,.265]);
+ addMesh(g,new THREE.CylinderGeometry(.095,.11,.18,16),skin,[0,1.82,.015]);
+ addMesh(g,new THREE.SphereGeometry(.315,32,24),skin,[0,2.17,.015]).scale.set(.88,1.13,.83);
+ for(const x of [-.115,.115]){
+  addMesh(g,new THREE.SphereGeometry(.058,16,12),material('#fff9f5'),[x,2.19,.268]).scale.set(1,.78,.3);
+  addMesh(g,new THREE.SphereGeometry(.035,16,12),material(level>=5?'#9c78d4':'#62465e'),[x,2.185,.282]).scale.set(.85,1,.35);
+  addMesh(g,new THREE.SphereGeometry(.013,10,8),material('#ffffff'),[x-.009,2.2,.296]);
  }
- g.scale.setScalar(1.05);return g;
+ addMesh(g,new THREE.SphereGeometry(.34,28,20),hair,[0,2.39,-.045]).scale.set(1.03,.82,.98);
+ addMesh(g,new THREE.CapsuleGeometry(.19,.95,8,14),hair,[0,1.78,-.22]).scale.set(1.1,1,.72);
+ for(const side of [-1,1]){
+  const lock=addMesh(g,new THREE.CapsuleGeometry(.105,.88,8,12),hair,[side*.285,1.88,.07]);lock.rotation.z=side*-.09;
+  const sleeve=addMesh(g,new THREE.CapsuleGeometry(.095,.48,6,10),jacket,[side*.39,1.43,0]);sleeve.rotation.z=side*-.16;
+  addMesh(g,new THREE.SphereGeometry(.09,14,12),skin,[side*.45,1.12,.045]);
+  const loop=addMesh(g,new THREE.SphereGeometry(.105,16,12),bow,[side*.105,1.66,.3]);loop.scale.set(1,.55,.38);
+ }
+ for(let i=0;i<7;i++){const x=-.25+i*.083,fringe=addMesh(g,new THREE.ConeGeometry(.105,.38,10),hair,[x,2.31,.235]);fringe.rotation.z=(i-3)*.13}
+ addMesh(g,new THREE.SphereGeometry(.055,12,10),bow,[0,1.66,.31]);
+ addMesh(g,new THREE.ConeGeometry(.045,.2,5),bow,[0,1.52,.3],[0,0,Math.PI]);
+ const skirtMesh=addMesh(g,new THREE.CylinderGeometry(.28,.49,.48,12,1),skirt,[0,.98,0]);skirtMesh.scale.set(1,.95,.8);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;const pleat=addMesh(g,new THREE.BoxGeometry(.018,.37,.018),material('#49434e'),[Math.sin(a)*.405,.99,Math.cos(a)*.325]);pleat.rotation.y=a}
+ for(const side of [-1,1]){
+  addMesh(g,new THREE.CapsuleGeometry(.105,.68,7,12),skin,[side*.16,.43,0]);
+  addMesh(g,new THREE.CylinderGeometry(.105,.12,.3,16),sock,[side*.16,.25,.005]);
+  addMesh(g,new THREE.TorusGeometry(.105,.025,8,16),sock,[side*.16,.36,.005]);
+  addMesh(g,new THREE.BoxGeometry(.27,.13,.42),shoe,[side*.16,.075,.1]);
+ }
+ if(level>=5){const halo=addMesh(g,new THREE.TorusGeometry(.47,.018,8,48),material('#c69aff',.25,.4),[0,2.15,-.32]);halo.rotation.x=.2}
+ g.scale.setScalar(1.02);return g;
 }
 function makeCar(variant){
  const g=new THREE.Group(),paint=material(variant==='sport'?'#e43d63':variant==='luxury'?'#202b46':'#4e9bc1',.28,.48),glass=material('#9ed8ef',.18,.25),rubber=material('#171b27'),chrome=material('#dce6ed',.22,.7);
