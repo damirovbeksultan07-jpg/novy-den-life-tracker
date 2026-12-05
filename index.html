@@ -83,32 +83,6 @@
       state.habits=(Array.isArray(state.habits)?state.habits:[]).filter(h=>!legacyStarterIds.has(h.id));
       const present=new Set(state.habits.map(h=>h.id));
       starter.forEach(h=>{if(!present.has(h.id))state.habits.push({...h})});
-      const todayKey=dayKey(new Date()),tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);const tomorrowKey=dayKey(tomorrow);
-      const todayTasks=[
-        'Оформить Instagram-профиль: фото и короткое описание',
-        'Подготовить сценарий первого Reels'
-      ];
-      const tomorrowTasks=[
-        'Снять первое видео о своём 90-дневном пути',
-        'Смонтировать и опубликовать первый Reels',
-        'Записать исходное экранное время',
-        'Вечером подвести итоги и спланировать следующий день'
-      ];
-      state.dayTasks=state.dayTasks||{};
-      state.dayTasks[todayKey]=state.dayTasks[todayKey]||[];
-      state.dayTasks[tomorrowKey]=state.dayTasks[tomorrowKey]||[];
-      const moved=new Map();
-      state.dayTasks[tomorrowKey]=state.dayTasks[tomorrowKey].filter(task=>{
-        const match=todayTasks.find(t=>t.toLowerCase()===String(task.text||'').trim().toLowerCase());
-        if(match){if(!moved.has(match))moved.set(match,task);return false}
-        return true;
-      });
-      const addIfMissing=(key,text,existing)=>{
-        if(existing.some(t=>String(t.text||'').trim().toLowerCase()===text.toLowerCase()))return;
-        state.dayTasks[key].push(moved.get(text)||{id:crypto.randomUUID(),text,done:false,xp:estimateXP(text),xpAwarded:false});
-      };
-      todayTasks.forEach(text=>addIfMissing(todayKey,text,state.dayTasks[todayKey]));
-      tomorrowTasks.forEach(text=>addIfMissing(tomorrowKey,text,state.dayTasks[tomorrowKey]));
       state.goals=Array.isArray(state.goals)?state.goals:[];
       if(!state.goals.some(g=>g.title==='90 дней: запустить блог и получить первые 50 000 сом')){
         const start=new Date(),deadline=new Date(start);deadline.setDate(deadline.getDate()+90);
