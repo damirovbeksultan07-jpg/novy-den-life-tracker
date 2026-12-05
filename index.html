@@ -99,6 +99,14 @@
 @media(max-width:700px){#characterTab{margin:-12px -10px 0;padding:14px;border-radius:14px}.character-topline{align-items:flex-start}.character-topline h1{font-size:25px}.character-dashboard-grid{grid-template-columns:1fr}.character-world{min-height:350px;max-height:390px}.character-world .character-avatar-art{height:300px!important}.character-world .character-3d-view{min-height:290px}.character-dashboard .character-assets{grid-template-columns:1fr 1fr}.character-dashboard .character-lower-panels{grid-template-columns:1fr 1fr}.character-shop-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.character-dashboard .character-assets,.character-dashboard .character-lower-panels{grid-template-columns:1fr}.character-top-wallet{padding:10px 12px}}
 
+
+/* Detailed textured GLB avatar */
+.character-glb-view{display:block;width:100%;height:100%;min-height:390px;background:transparent!important;--poster-color:transparent;--progress-bar-color:#a56aff;--progress-mask:transparent}
+.character-world .character-glb-view{height:100%;min-height:410px;max-height:500px}
+.character-avatar-art:has(.character-glb-view){background:transparent!important;overflow:visible}
+@media(max-width:950px){.character-world .character-glb-view{min-height:340px}}
+@media(max-width:700px){.character-world .character-glb-view{min-height:280px;height:290px}}
+
 </style>
 <style>
 /* 3D visual layer */
@@ -189,6 +197,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9efe2 0,transparent 38%),rad
 .character-shop-item{background:linear-gradient(145deg,#fff,#e9edf4)!important}
 @media(max-width:600px){.character-hero{grid-template-columns:110px 1fr;min-height:210px}.character-avatar-art{height:180px!important}.anime-figure{transform:scale(.78) perspective(600px) rotateY(-8deg)}.character-shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 </head>
 <body>
   <section id="authGate" class="auth-gate" hidden><div class="auth-card"><div class="auth-brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></span> новый день</div><h1>Твой профиль</h1><p>Войди через Google или создай отдельный аккаунт по почте и паролю. Цели, привычки, достижения, фото и записи будут сохраняться в твоём защищённом облачном профиле.</p><button type="button" class="auth-google" id="googleAuth" disabled>Продолжить с Google</button><div class="auth-divider">или по почте</div><form id="emailAuth" class="auth-fields"><input id="authEmail" type="email" autocomplete="email" placeholder="Электронная почта" required><input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="Пароль (не менее 6 символов)" required><button type="submit" class="auth-submit" id="authSubmit" disabled>Войти</button></form><div class="auth-links"><button type="button" id="authModeToggle" disabled>Создать аккаунт</button><button type="button" id="authReset" disabled>Забыл(а) пароль</button></div><label class="auth-consent"><input id="cloudConsent" type="checkbox"><span>Разрешаю хранить и синхронизировать мои данные приложения — профиль, цели, привычки, достижения, фотографии, записи и финансы — в Firebase от Google, чтобы они сохранялись после обновления и были доступны на моих устройствах.</span></label><button type="button" class="auth-continue" id="authContinue" hidden>Продолжить</button><div id="authError" class="auth-error" role="alert"></div></div></section>  <div class="app">
@@ -328,7 +337,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9efe2 0,transparent 38%),rad
       return '<div class="real3d-stage '+(item.type==='car'?'vehicle-scene':'home-scene')+'"><div class="real3d-view" data-3d-model="'+item.type+'" data-3d-variant="'+variant+'" aria-label="'+esc(item.name)+' — интерактивная 3D-модель"></div></div>'
     }
     function animeCharacter(level){
-      return '<div class="real3d-view character-3d-view" data-3d-model="character" data-3d-level="'+level+'" aria-label="Аниме-девушка в полноценной 3D-сцене"></div>'
+      return '<model-viewer class="real3d-view character-3d-view character-glb-view" src="https://cdn.mint.gg/owned-artifacts/2f2311a48b874352bdc36039b3977db275ad808f6952cd46198d20a64375c47e" alt="Детализированная девушка в школьной форме" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="700" rotation-per-second="12deg" shadow-intensity="1" exposure="1.15" environment-image="neutral" interaction-prompt="none" camera-orbit="0deg 75deg 3.2m" min-camera-orbit="auto auto 2.2m" max-camera-orbit="auto auto 4.5m" aria-label="Полноценная текстурированная 3D-модель девушки"></model-viewer>'
     }
     function renderCharacter(){
       const game=state.game,info=levelInfo(state.xp||0),ranks=['Новичок','Исследователь','Создатель','Профессионал','Легенда'];
@@ -442,7 +451,7 @@ function setup(el){
  const dispose=()=>{alive=false;cancelAnimationFrame(frame);resize.disconnect();el.removeEventListener('pointerdown',pointerDown);el.removeEventListener('pointermove',pointerMove);el.removeEventListener('pointerup',pointerUp);el.removeEventListener('pointercancel',pointerUp);renderer.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}})};
  active.set(el,{dispose});
 }
-window.refresh3DModels=()=>{document.querySelectorAll('.real3d-view').forEach(el=>{if(el.clientWidth&&el.clientHeight)setup(el)})};
+window.refresh3DModels=()=>{document.querySelectorAll('.real3d-view:not(.character-glb-view)').forEach(el=>{if(el.clientWidth&&el.clientHeight)setup(el)})};
 window.addEventListener('load',()=>window.refresh3DModels());
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>window.refresh3DModels());else window.refresh3DModels();
 </script>
